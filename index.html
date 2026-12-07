@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>VibeLifts</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f6e8c">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="VibeLifts">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <style>
+    html, body { margin: 0; height: 100%; background: #0f6e8c; }
+    body { padding-top: env(safe-area-inset-top); box-sizing: border-box; }
+    iframe { display: block; width: 100%; height: 100%; border: 0; background: #eef2f4; }
+    @media (prefers-color-scheme: dark) { iframe { background: #0e171c; } }
+    .setup {
+      font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: #fff; padding: 24px; max-width: 520px; margin: 0 auto;
+    }
+  </style>
+</head>
+<body>
+  <script>
+    // Paste your web app address here: in the Apps Script editor choose
+    // Deploy > Manage deployments and copy the Web app URL (it ends in /exec).
+    const APP_URL = 'https://script.google.com/macros/s/AKfycbz4fIg7VIStjA-aiYxIEiQ2Mr86liYMac697EPuAt8gPY_-VyvuVLsKY1SWRH2nj2_r/exec';
+
+    if (/^https:\/\/script\.google\.com\/.+\/exec$/.test(APP_URL)) {
+      const frame = document.createElement('iframe');
+      frame.src = APP_URL;
+      frame.title = 'VibeLifts';
+      frame.allow = 'screen-wake-lock; autoplay';
+      document.body.appendChild(frame);
+    } else {
+      document.body.innerHTML =
+        '<div class="setup"><h1>VibeLifts</h1><p>Almost there: open index.html and paste your web app ' +
+        'address (it ends in /exec) into APP_URL.</p></div>';
+    }
+  </script>
+</body>
+</html>
